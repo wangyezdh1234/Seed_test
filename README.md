@@ -122,6 +122,32 @@ print(res_df)
 - proxy_url: 获取代理Ip的链接；ip和proxy_url方式选择其一；
 - 每次请求获取一次，为节省ip资源建议使用自建的代理池。
 
+#### 5. 频率限制设置
+
+为防止请求过于频繁被限制，项目已内置频率限制功能，默认每分钟30次请求，可按域名独立配置。
+
+~~~python
+import adata
+
+# 设置频率限制,默认30次/分钟
+# 设置全局频率限制
+adata.rate_limit(limit=60)
+
+# 设置特定域名的频率限制
+adata.rate_limit(domain='eastmoney.com', limit=100)
+
+# 使用
+res_df = adata.stock.info.all_code()
+print(res_df)
+~~~
+
+**注：**
+
+- 默认频率限制：30次/分钟
+- 支持按域名独立设置限制
+- 达到限制时会自动等待，无需手动处理
+- 如需关闭特定请求的限制，可传入 rate_limit=False 参数
+
 ## 二、[数据列表](https://adata.30006124.xyz/dic/dataList.html)
 
 整理了最新版本的数据列表和相关使用Api，详细内容和相关使用参数，请参考数据字典文档。
